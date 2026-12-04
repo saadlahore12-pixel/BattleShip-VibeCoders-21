@@ -3,47 +3,46 @@ using namespace std;
 const int SIZE = 5;
 void printBoard(char board[SIZE][SIZE]) {
     cout << "0 1 2 3 4\n";
-    for (int i = 0; i < SIZE; i++) {
-        cout << i <<" ";
-        for (int j = 0; j < SIZE; j++) {
-            if (board[i][j] == 'S') {
-                if (board[i][j] == 'S') {
+    for (int r = 0; r < SIZE; r++) {
+        cout << r <<" ";
+        for (int c = 0; c < SIZE; c++) {
+            if (board[r][c] == 'S') {
                     cout << "~ ";
-                } else {
-                    cout << board[i][j] << " ";
-                }
+            } else {
+                    cout << board[r][c] << " ";
             }
-            cout << endl;
         }
+        cout << "\n";
     }
 }
 int main() {
     char board[SIZE][SIZE];
-    for (int i = 0; i < SIZE; i++) {
-        for (int j = 0; j < SIZE; j++) {
-            board[i][j] = '~';
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            board[r][c] = '~';
         }
     }
     board[0][1] = 'S';
     board[2][3] = 'S';
     board[4][0] = 'S';
     int shipsLeft = 3;
-    cout <<"===BATTLESHIP:PHASE1===";
+    cout <<"===BATTLESHIP:PHASE1===\n";
+
     while (shipsLeft > 0) {
         printBoard(board);
-        int i,j;
+        int r,c;
         cout << "Enter row and col(0-4): ";
-        cin >> i >> j;
+        cin >> r >> c;
 
-        if (i < 0 || i >= SIZE || j < 0 || j >= SIZE) {
+        if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) {
             cout << "Invalid coordinates! Try again.\n\n";
-        }else if (board[i][j] == 'S') {
+        }else if (board[r][c] == 'S') {
             cout << "HIT!\n\n";
-            board[i][j] = 'X';
+            board[r][c] = 'X';
             shipsLeft--;
-        }else if (board[i][j] == '~') {
+        }else if (board[r][c] == '~') {
             cout << "MISS!\n\n";
-            board[i][j] = 'O';
+            board[r][c] = 'O';
         }else {
             cout << "Already fired there!\n\n";
         }
