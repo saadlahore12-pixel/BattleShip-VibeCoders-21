@@ -20,4 +20,5 @@ void printBoard(char board[size][size]) {
     }
 }
 int main() {
+    cout << "Hello World";
 }
