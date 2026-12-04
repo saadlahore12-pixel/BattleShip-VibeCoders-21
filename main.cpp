@@ -2,7 +2,7 @@
 using namespace std;
 const int SIZE = 5;
 void printBoard(char board[SIZE][SIZE]) {
-    cout << "0 1 2 3 4\n";
+    cout << "  0 1 2 3 4\n";
     for (int r = 0; r < SIZE; r++) {
         cout << r <<" ";
         for (int c = 0; c < SIZE; c++) {
