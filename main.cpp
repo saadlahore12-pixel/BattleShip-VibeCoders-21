@@ -1,8 +1,6 @@
 #include <iostream>
 using namespace std;
-
 const int size = 5;
-
 void printBoard(char board[size][size]) {
     cout << "0 1 2 3 4\n";
     for (int i = 0; i < size; i++) {
@@ -19,6 +17,4 @@ void printBoard(char board[size][size]) {
         }
     }
 }
-int main() {
-    cout << "Hello World";
-}
+int main() {}
