@@ -39,7 +39,23 @@ int main() {
     board[2][2] = 'S';
     board[2][0] = 'S';
     int shipsLeft = 3;
-    cout <<"---BATTLESHIP---\n";
+    cout <<"---BATTLESHIP---\n\n";
+
+    int mode =0;
+    cout <<"1. vs Player\n";
+    cout <<"2. vs CPU\n";
+    cout <<"Choose mode\n";
+    cin >>mode;
+    if (mode == 1) {
+        cout <<"vs Player Selected";
+    }
+    else if (mode == 2) {
+        cout <<"vs CPU Selected\n";
+    }
+    else {
+        cout << "Invalid choice! Enter 1 or 2.\n";
+    }
+}while (mode == 1);
 
     while (shipsLeft > 0) {
         printBoard(board);
