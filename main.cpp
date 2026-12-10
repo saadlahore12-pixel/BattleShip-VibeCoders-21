@@ -1,23 +1,25 @@
 #include <iostream>
 using namespace std;
+
 const int MAX_SIZE = 10;
 int gridSize = 0;
+
 void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
-    cout << "  ";
+    cout << "\t";
     for (int c = 0; c < gridSize; c++) {
-        cout << c << " ";
+        cout << c << "\t";
     }
-    cout << "\n";
+    cout << "\n\n";
     for (int r = 0; r < gridSize; r++) {
-        cout << r <<" ";
+        cout << r <<"\t";
         for (int c = 0; c < gridSize; c++) {
             if (board[r][c] == 'S') {
-                    cout << "~ ";
+                    cout << "~\t";
             } else {
-                    cout << board[r][c] << " ";
+                    cout << board[r][c] << "\t";
             }
         }
-        cout << "\n";
+        cout << "\n\n";
     }
 }
 int main() {
@@ -39,23 +41,23 @@ int main() {
     board[2][2] = 'S';
     board[2][0] = 'S';
     int shipsLeft = 3;
-    cout <<"---BATTLESHIP---\n\n";
 
-    int mode =0;
-    cout <<"1. vs Player\n";
-    cout <<"2. vs CPU\n";
-    cout <<"Choose mode\n";
-    cin >>mode;
-    if (mode == 1) {
-        cout <<"vs Player Selected";
-    }
-    else if (mode == 2) {
-        cout <<"vs CPU Selected\n";
-    }
-    else {
-        cout << "Invalid choice! Enter 1 or 2.\n";
-    }
-}while (mode == 1);
+    cout <<"----BATTLESHIP----\n\n";
+
+    int mode = 0;
+    do {
+        cout << "1. vs Player\n";
+        cout << "2. vs CPU\n";
+        cout << "Choose mode: ";
+        cin >> mode;
+        if (mode == 1) {
+            cout << "vs Player Selected\n";
+        } else if (mode == 2) {
+            cout << "vs CPU Selected\n";
+        } else {
+            cout << "Invalid choice! Enter 1 or 2.\n";
+        }
+    } while (mode != 1 && mode != 2);
 
     while (shipsLeft > 0) {
         printBoard(board);
@@ -71,12 +73,12 @@ int main() {
             shipsLeft--;
         }else if (board[r][c] == '~') {
             cout << "MISS!\n\n";
-            board[r][c] = 'O';
+            board[r][c] = '!';
         }else {
             cout << "Already fired there!\n\n";
         }
     }
     printBoard(board);
-    cout << "\nAll ships sunk! Phase 1 complete.\n";
+    cout << "\nAll ships sunk!\n";
     return 0;
 }
