@@ -31,20 +31,14 @@ int main() {
             cout << "Invalid size! Try again.\n\n";
         }
     } while (gridSize < 3 || gridSize > MAX_SIZE);
-    char board[MAX_SIZE][MAX_SIZE];
     char board1[MAX_SIZE][MAX_SIZE];
     char board2[MAX_SIZE][MAX_SIZE];
     for (int r = 0; r < gridSize; r++) {
         for (int c = 0; c < gridSize; c++) {
             board1[r][c] = '~';
             board2[r][c] = '~';
-            board[r][c] = '~';
         }
     }
-    board[0][1] = 'S';
-    board[2][2] = 'S';
-    board[2][0] = 'S';
-    int shipsLeft = 3;
 
     int mode = 0;
     do {
@@ -52,6 +46,7 @@ int main() {
         cout << "2. vs CPU\n";
         cout << "Choose mode: ";
         cin >> mode;
+
         if (mode == 1) {
             cout << "vs Player Selected\n";
 
@@ -76,7 +71,9 @@ int main() {
             }
 
             cout <<"\n\n\n\n\n\n\n\n";
+
             int placed2=1;
+
             cout << "--- Player 2: Place 3 Ships ---\n";
             while (placed2<=3) {
                 int r ,c;
@@ -94,14 +91,28 @@ int main() {
                     placed2++;
                 }
             }
+            int shipsLeft1 = 3;
+            int shipsLeft2 = 3;
+            int turn = 1;
 
-        } else if (mode == 2) {
+            while (shipsLeft1 > 0 && shipsLeft2 > 0) {
+                int r,c;
+
+                if (turn == 1) {
+                    cout << "\n---- Player 1's Turn ----\n";
+                    printBoard(board2);      //as in 1's turn 2.s board will be guessed by layer 1
+                    cout << "Enter row and col (0-" << (gridSize - 1) << "): ";
+                }
+            }
+        }
+        else if (mode == 2) {
             cout << "vs CPU Selected\n";
-        } else {
+        }
+        else {
             cout << "Invalid choice! Enter 1 or 2.\n";
         }
     } while (mode != 1 && mode != 2);
-
+    int shipsLeft = 3;
     while (shipsLeft > 0) {
         printBoard(board);
         int r,c;
