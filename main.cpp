@@ -262,5 +262,4 @@ int main() {
             cout << "Invalid choice! Enter 1 or 2.\n";
         }
     } while (mode != 1 && mode != 2);
-   return 0;
 }
