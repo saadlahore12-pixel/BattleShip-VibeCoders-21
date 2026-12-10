@@ -1,4 +1,6 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 const int MAX_SIZE = 10;
@@ -23,6 +25,7 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     }
 }
 int main() {
+    srand(time(0));
     cout <<"----BATTLESHIP----\n\n";
     do {
         cout << "Enter Size Of Grid (3-10): ";
@@ -157,6 +160,103 @@ int main() {
         }
         else if (mode == 2) {
             cout << "vs CPU Selected\n";
+
+            int placed1 = 1;
+            cout << "\n--- Player 1: Place 3 Ships ----\n";
+            while (placed1 <= 3) {
+                int r ,c;
+                cout << "Enter Your Ship " << placed1 << "row and col (0-" << (gridSize - 1) << "): ";
+                cin >> r >> c;
+
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board1[r][c] == 'S') {
+                    cout << "Ship already placed there! Choose another spot.\n";
+                }
+                else {
+                    board1[r][c] = 'S';
+                    placed1++;
+                }
+            }
+            int placedCpu = 1;
+            while (placedCpu <= 3) {
+                int r = rand() % gridSize ;
+                int c = rand() % gridSize ;
+
+                if (board2[r][c] != 'S') {
+                    board2[r][c] = 'S';
+                    placedCpu++;
+                }
+            }
+            cout <<"\nCPU has Placed 3 Ships\n";
+
+            int shipsleft1 = 3;
+            int shipsleft2 = 3;
+            int turn = 1;
+
+            while (shipsleft1 > 0 && shipsleft2 > 0) {
+                if (turn == 1) {
+                    int r ,c;
+                    cout << "\n--- Player 1's Turn ----\n";
+                    printBoard(board2);
+                    cout << "Enter row and col (0-" << (gridSize - 1) << "): ";
+                    cin >> r >> c;
+
+                    if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                        cout << "Invalid coordinates! Try again.\n\n";
+                    }
+                    else if (board2[r][c] == 'S') {
+                        cout << "Hit!\n\n";
+                        board2[r][c] = 'X';
+                        shipsleft2--;
+                        turn = 2;
+                    }
+                    else if (board2[r][c] == '~') {
+                        cout << "Miss!\n\n";
+                        board2[r][c] = 'O';
+                        turn = 2;
+                    }
+                    else {
+                        cout << "Already fired there!\n\n";
+                    }
+                }
+                else {
+                    int r ,c;
+                    bool validShot = false;
+
+                    while (!validShot) {
+                        r = rand() % gridSize ;
+                        c = rand() % gridSize ;
+
+                        if (board1[r][c] != 'X' && board1[r][c] != 'O') {
+                            validShot = true;
+                        }
+                    }
+
+                    cout <<"\nCPU's Turn ----\n";
+                    cout << "CPU fires at (" << r << "," << c << "): ";
+
+                    if (board1[r][c] == 'S') {
+                        cout << "Hit!\n\n";
+                        board1[r][c] = 'X';
+                        shipsleft1--;
+                    }
+                    else {
+                        cout << "Miss!\n\n";
+                        board1[r][c] = 'O';
+                    }
+                    turn = 1;
+                }
+            }
+
+            if (shipsleft2 == 0) {
+                printBoard(board2);
+                cout << "\nYou sunk all CPU ships! Player 1 wins!\n";
+            } else {
+                printBoard(board1);
+                cout << "\nCPU sunk all your ships! CPU wins!\n";
+            }
         }
         else {
             cout << "Invalid choice! Enter 1 or 2.\n";
