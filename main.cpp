@@ -23,6 +23,7 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     }
 }
 int main() {
+    cout <<"----BATTLESHIP----\n\n";
     do {
         cout << "Enter Size Of Grid (3-10): ";
         cin >> gridSize;
@@ -30,10 +31,13 @@ int main() {
             cout << "Invalid size! Try again.\n\n";
         }
     } while (gridSize < 3 || gridSize > MAX_SIZE);
-
     char board[MAX_SIZE][MAX_SIZE];
+    char board1[MAX_SIZE][MAX_SIZE];
+    char board2[MAX_SIZE][MAX_SIZE];
     for (int r = 0; r < gridSize; r++) {
         for (int c = 0; c < gridSize; c++) {
+            board1[r][c] = '~';
+            board2[r][c] = '~';
             board[r][c] = '~';
         }
     }
@@ -41,8 +45,6 @@ int main() {
     board[2][2] = 'S';
     board[2][0] = 'S';
     int shipsLeft = 3;
-
-    cout <<"----BATTLESHIP----\n\n";
 
     int mode = 0;
     do {
@@ -52,6 +54,47 @@ int main() {
         cin >> mode;
         if (mode == 1) {
             cout << "vs Player Selected\n";
+
+            int placed1=1;
+            cout << "--- Player 1: Place 3 Ships ---\n";
+            while (placed1<=3) {
+                int r ,c;
+                cout << "Enter Your Ship " << placed1 << " row and col (0-" << (gridSize - 1) << "): ";
+                cin >> r >> c;
+
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board1[r][c] == 'S') {
+                    cout << "Ship already placed there! Choose another spot.\n";
+                }
+                else {
+                    board1[r][c] = 'S';
+                    placed1++;
+
+                }
+            }
+
+            cout <<"\n\n\n\n\n\n\n\n";
+            int placed2=1;
+            cout << "--- Player 2: Place 3 Ships ---\n";
+            while (placed2<=3) {
+                int r ,c;
+                cout << "Enter Your Ship " << placed2 << " row and col (0-" << (gridSize - 1) << "): ";
+                cin >> r >> c;
+
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board2[r][c] == 'S') {
+                    cout << "Ship already placed there! Choose another spot.\n";
+                }
+                else {
+                    board2[r][c] = 'S';
+                    placed2++;
+                }
+            }
+
         } else if (mode == 2) {
             cout << "vs CPU Selected\n";
         } else {
@@ -73,7 +116,7 @@ int main() {
             shipsLeft--;
         }else if (board[r][c] == '~') {
             cout << "MISS!\n\n";
-            board[r][c] = '!';
+            board[r][c] = '0';
         }else {
             cout << "Already fired there!\n\n";
         }
