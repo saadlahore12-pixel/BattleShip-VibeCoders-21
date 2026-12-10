@@ -80,5 +80,4 @@ int main() {
     }
     printBoard(board);
     cout << "\nAll ships sunk!\n";
-    return 0;
 }
