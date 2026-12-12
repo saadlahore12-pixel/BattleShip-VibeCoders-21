@@ -226,6 +226,26 @@ void playMatch(int mode, int turn, int shipsLeft1, int shipsLeft2, char board1[M
             }
         }
     }
+    if (mode == 1) {
+        if (shipsLeft2 == 0) {
+            printBoard(board2);
+            cout << "\nPlayer 1 sunk all ships and wins!\n\n";
+        }
+        else {
+            printBoard(board1);
+            cout << "\nPlayer 2 sunk all ships and wins!\n\n";
+        }
+    }
+    else {
+        if (shipsLeft2 == 0) {
+            printBoard(board2);
+            cout << "\nYou sunk all CPU ships! Player 1 wins!\n\n";
+        }
+        else {
+            printBoard(board1);
+            cout << "\nCPU sunk all ships! CPU wins!\n\n ";
+        }
+    }
 }
 int main() {
     srand(time(0));
