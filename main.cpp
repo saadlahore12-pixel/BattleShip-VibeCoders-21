@@ -1,10 +1,26 @@
 #include <iostream>
+#include <fstream>
 #include <cstdlib>
 #include <ctime>
+#include <limits>
 using namespace std;
 
 const int MAX_SIZE = 10;
+const string SAVE_FILE = "battleship_save.txt";
 int gridSize = 0;
+
+void clearinput() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+void initBoard(char board[MAX_SIZE][MAX_SIZE], int size) {
+    for (int r = 0; r < size; r++) {
+        for (int c = 0; c < size; c++) {
+            board[r][c] = '~';
+        }
+    }
+}
 
 void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     cout << "\t";
