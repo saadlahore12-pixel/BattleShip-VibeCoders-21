@@ -361,6 +361,16 @@ void startNewGame() {
     while (mode != 1 && mode != 2);
 }
 
+void showInstructions() {
+    cout << "\n---How to play Battleship---\n";
+    cout << "1. Pick a grid size from 3 to 10.\n";
+    cout << "2. Choose 'vs Player' or 'vs CPU' and place 3 ships using row and column numbers.\n";
+    cout << "3. Take turns firing coordinates: 'X' = Hit, 'O' = Miss, '~' = Unexplored/Hidden.\n";
+    cout << "4. Enter '-1 -1' on your turn to save the match to '" << SAVE_FILE << "' and return to the menu.\n";
+    cout << "5. First side to sink all 3 opponent ships wins!\n\n";
+}
+
+
 
 
 
