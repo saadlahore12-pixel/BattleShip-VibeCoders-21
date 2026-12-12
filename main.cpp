@@ -247,9 +247,8 @@ void playMatch(int mode, int turn, int shipsLeft1, int shipsLeft2, char board1[M
         }
     }
 }
-int main() {
-    srand(time(0));
-    cout <<"----BATTLESHIP----\n\n";
+
+void startNewGame() {
     do {
         cout << "Enter Size Of Grid (3-10): ";
         cin >> gridSize;
@@ -259,11 +258,112 @@ int main() {
     } while (gridSize < 3 || gridSize > MAX_SIZE);
     char board1[MAX_SIZE][MAX_SIZE];
     char board2[MAX_SIZE][MAX_SIZE];
-    for (int r = 0; r < gridSize; r++) {
-        for (int c = 0; c < gridSize; c++) {
-            board1[r][c] = '~';
-            board2[r][c] = '~';
+    initBoard(board1, gridSize);
+    initBoard(board2, gridSize);
+
+    int mode = 0;
+    do {
+        cout << "1. vs Player\n";
+        cout << "2. vs CPU\n";
+        if (!(cin >> mode)) {
+            clearinput();
+            mode = 0;
+        }
+        if (mode == 1) {
+            cout << "vs Player Selected\n";
+            int placed1 = 1;
+            cout << "---Player 1: Place 3 ships---\n";
+            while (placed1 <=3) {
+                int r,c;
+                cout << "Enter Your Ship " << placed1 << " row and col (0-" << (gridSize - 1) << "): ";
+                if (!(cin >> r >> c)) {
+                    clearinput();
+                    cout << "Invalid input! Try again.\n\n";
+                    continue;
+                }
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board1[r][c] == 'S') {
+                    cout << "Ship Already placed there! Choose another spot.\n";
+                }
+                else {
+                    board1[r][c] = 'S';
+                    placed1++;
+                }
+            }
+            cout << "\n\n\n\n\n\n\n\n";
+
+            int placed2 = 1;
+            cout << "---Player 2: Place 3 ships---\n";
+            while (placed2 <=3) {
+                int r,c;
+                cout << "Enter Your Ship " << placed2 << " row and col (0-" << (gridSize - 1) << "): ";
+                if (!(cin >> r >> c)) {
+                    clearinput();
+                    cout << "Invalid input! Try again.\n\n";
+                    continue;
+                }
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board2[r][c] == 'S') {
+                    cout << "Ship Already placed there! Choose another spot.\n";
+                }
+                else {
+                    board2[r][c] = 'S';
+                    placed2++;
+                }
+            }
+            playMatch(1, 1, 3, 3, board1, board2);
+        }
+        else if (mode == 2) {
+            cout <<"vs CPU Selected\n";
+
+            int placed1 = 1;
+            cout << "---Player 1: Place 3 ships---\n";
+            while (placed1 <=3) {
+                int r,c;
+                cout << "Enter Your Ship " << placed1 << " row and col (0-" << (gridSize - 1) << "): ";
+                if (!(cin >> r >> c)) {
+                    clearinput();
+                    cout << "Invalid input! Try again.\n\n";
+                    continue;
+                }
+                if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                    cout << "Invalid coordinates! Try again.\n\n";
+                }
+                else if (board1[r][c] == 'S') {
+                    cout << "Ship Already placed there! Choose another spot.\n";
+                }
+                else {
+                    board1[r][c] = 'S';
+                    placed1++;
+                }
+            }
+            int placedCPU = 1;
+            while (placedCPU <= 3) {
+                int r = rand() % gridSize;
+                int c = rand() % gridSize;
+                if (board2[r][c] != 'S') {
+                    board2[r][c] = 'S';
+                    placedCPU++;
+                }
+            }
+            cout << "\nCPU placed 3 ships\n";
+
+            playMatch(2, 1, 3, 3, board1, board2);
+        }
+        else{
+            cout << "Invalid Choice! Enter 1 or 2.\n";
         }
     }
+    while (mode != 1 && mode != 2);
 }
+
+
+
+
+
+
 
