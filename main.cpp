@@ -41,7 +41,7 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     }
 }
 
-bool saveGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_SIZE][MAX_SIZE], char board[MAX_SIZE][MAX_SIZE]) {
+bool saveGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE]) {
     ofstream outFile(SAVE_FILE);
     if (!outFile.is_open()) {
         cout << "Error: could not open save file for writing. \n\n";
@@ -49,7 +49,13 @@ bool saveGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_
     outFile << gridSize << " " << mode << " " << turn << " " << shipLeft1 << " " << shipLeft2 << " ";
     for (int r = 0; r < gridSize; r++) {
         for (int c = 0; c < gridSize; c++) {
-            outFile << board[r][c] << " ";
+            outFile << board1[r][c] << " ";
+        }
+        outFile << "\n";
+    }
+    for (int r = 0; r < gridSize; r++) {
+        for (int c = 0; c < gridSize; c++) {
+            outFile << board2[r][c] << " ";
         }
         outFile << "\n";
     }
@@ -57,6 +63,44 @@ bool saveGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_
     cout << "Game saved successfully to " << SAVE_FILE << "!\n\n";
     return true;
 }
+
+bool loadGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE]) {
+    ifstream inFile(SAVE_FILE);
+    if (!inFile.is_open()) {
+        cout << "No saved game found" << SAVE_FILE << "\n\n";
+        return false;
+    }
+    int loadedSize = 0;
+    if (!(inFile >> loadedSize >> mode >> turn >> shipLeft1 >> shipLeft2)) {
+        cout << "Error: Invalid saved game setting. \n\n";
+        inFile.close();
+        return false;
+    }
+    gridSize = loadedSize;
+
+    for (int r = 0; r < gridSize; r++ ) {
+        for (int c = 0; c < gridSize; c++) {
+            if (!(inFile >> board1[r][c])) {
+                cout << "Error: Corrupted board 1 data.\n\n";
+                inFile.close();
+                return false;
+            }
+        }
+    }
+    for (int r = 0; r < gridSize; r++ ) {
+        for (int c = 0; c < gridSize; c++) {
+            if (!(inFile >> board2[r][c])) {
+                cout << "Error: Corrupted board 2 data.\n\n";
+                inFile.close();
+                return false;
+            }
+        }
+    }
+    inFile.close();
+    cout << "Saved game Loaded! Resuming mode" << (mode == 1 ? "vs Player" : "vs CPU") << "(Grid " << gridSize <<"x" << gridSize << ")...\n\n";
+    return true;
+}
+
 int main() {
     srand(time(0));
     cout <<"----BATTLESHIP----\n\n";
