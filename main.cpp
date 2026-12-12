@@ -40,6 +40,23 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
         cout << "\n\n";
     }
 }
+
+bool saveGame(int mode, int turn, int shipLeft1, int shipLeft2, char board1[MAX_SIZE][MAX_SIZE], char board[MAX_SIZE][MAX_SIZE]) {
+    ofstream outFile(SAVE_FILE);
+    if (!outFile.is_open()) {
+        cout << "Error: could not open save file for writing. \n\n";
+    }
+    outFile << gridSize << " " << mode << " " << turn << " " << shipLeft1 << " " << shipLeft2 << " ";
+    for (int r = 0; r < gridSize; r++) {
+        for (int c = 0; c < gridSize; c++) {
+            outFile << board[r][c] << " ";
+        }
+        outFile << "\n";
+    }
+    outFile.close();
+    cout << "Game saved successfully to " << SAVE_FILE << "!\n\n";
+    return true;
+}
 int main() {
     srand(time(0));
     cout <<"----BATTLESHIP----\n\n";
