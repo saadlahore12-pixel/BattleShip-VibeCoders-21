@@ -370,6 +370,46 @@ void showInstructions() {
     cout << "5. First side to sink all 3 opponent ships wins!\n\n";
 }
 
+int main() {
+    srand(time(0));
+    int choice = 0;
+    do {
+        cout << "==== BATTLESHIP MAIN MENU ====\n";
+        cout << "1. New Game\n";
+        cout << "2. Load Saved Game\n";
+        cout << "3. How to Play\n";
+        cout << "4. Exit\n";
+        cout << "Enter choice: ";
+        if (!(cin >> choice)) {
+            clearinput();
+            choice = 0;
+        }
+        if (choice == 1) {
+            startNewGame();
+        }
+        else if (choice == 2) {
+            int mode = 0, turn = 1, shipsLeft1 = 3, shipsLeft2 = 3;
+            char board1[MAX_SIZE][MAX_SIZE];
+            char board2[MAX_SIZE][MAX_SIZE];
+            initBoard(board1, gridSize);
+            initBoard(board2, gridSize);
+
+            if (loadGame(mode, turn, shipsLeft1, shipsLeft2, board1, board2)) {
+                playMatch(mode, turn, shipsLeft1, shipsLeft2, board1, board2);
+            }
+        }
+        else if (choice == 3) {
+            showInstructions();
+        }
+        else if (choice == 4) {
+            cout << "Thanks for playing Battleship! Goodbye.\n";
+        }
+        else {
+            cout << "Invalid choice! Please enter 1-4.\n\n";
+        }
+    }while (choice != 4);
+    return 0;
+}
 
 
 
