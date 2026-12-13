@@ -37,7 +37,7 @@ void showInstructions() {
     cout << " '~' = Water / Hidden Ship\n";
     cout << " 'X' = Hit\n";
     cout << " 'O' = Miss\n";
-    cout << "5. During your turn, enter 'x' (or 'X') to SAVE with a file name and EXIT or enter 'y' (or 'Y') to EXIT without saving.\n";
+    cout << "5. During your turn, enter 'x' (or 'X') to SAVE and return to the menu or enter 'y' (or 'Y') to return to the menu without saving.\n";
     cout << "6. Choose '2. Load Game' from the Main Menu and enter your saved file name to continue where you left off.\n";
     cout << "=============================================\n\n";
 }
@@ -107,7 +107,7 @@ bool loadGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
 }
 
 void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
-               int mode, int &turn, int &shipsLeft1, int &shipsLeft2, bool &quitGame) {
+               int mode, int &turn, int &shipsLeft1, int &shipsLeft2) {
     while (shipsLeft1 > 0 && shipsLeft2 > 0) {
         if (turn == 1 || mode == 1) {
             string first, second;
@@ -119,17 +119,15 @@ void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
                 printBoard(board1);
             }
 
-            cout << "Enter row and col (0-" << (gridSize - 1) << ") | x = Save & Exit | y = Exit: ";
+            cout << "Enter row and col (0-" << (gridSize - 1) << ") | x = Save & Menu | y = Menu: ";
             cin >> first;
 
             if (first == "x" || first == "X") {
                 saveGame(board1, board2, mode, turn, shipsLeft1, shipsLeft2);
-                quitGame = true;
                 return;
             }
             if (first == "y" || first == "Y") {
-                cout << "Exiting game...\n\n";
-                quitGame = true;
+                cout << "Returning to main menu...\n\n";
                 return;
             }
 
@@ -207,7 +205,6 @@ int main() {
     int turn = 1;
     int shipsLeft1 = 3;
     int shipsLeft2 = 3;
-    bool quitGame = false;
 
     int choice = 0;
     do {
@@ -309,10 +306,10 @@ int main() {
                 cout << "\nCPU has placed 3 ships!\n";
             }
 
-            playMatch(board1, board2, mode, turn, shipsLeft1, shipsLeft2, quitGame);
+            playMatch(board1, board2, mode, turn, shipsLeft1, shipsLeft2);
         } else if (choice == 2) {
             if (loadGame(board1, board2, mode, turn, shipsLeft1, shipsLeft2)) {
-                playMatch(board1, board2, mode, turn, shipsLeft1, shipsLeft2, quitGame);
+                playMatch(board1, board2, mode, turn, shipsLeft1, shipsLeft2);
             }
         } else if (choice == 3) {
             showInstructions();
@@ -321,7 +318,7 @@ int main() {
         } else {
             cout << "Invalid choice!\n\n";
         }
-    } while (choice != 4 && !quitGame);
+    } while (choice != 4);
 
     return 0;
 }
