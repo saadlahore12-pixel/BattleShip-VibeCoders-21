@@ -29,7 +29,9 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
 }
 
 void showInstructions() {
-    cout << "\n================ HOW TO PLAY ================\n";
+    cout << "\n=============================================================\n";
+    cout <<  "                        HOW TO PLAY                           \n";
+    cout << "=============================================================\n\n";
     cout << "1. Choose '1. New Game' and pick a grid size from 3 to 10.\n";
     cout << "2. Choose '1. vs Player' or '2. vs CPU'.\n";
     cout << "3. Each player places 3 ships using row and column numbers (e.g., 0 2).\n";
@@ -39,7 +41,7 @@ void showInstructions() {
     cout << " 'O' = Miss\n";
     cout << "5. During your turn, enter 'x' (or 'X') to SAVE and return to the menu or enter 'y' (or 'Y') to return to the menu without saving.\n";
     cout << "6. Choose '2. Load Game' from the Main Menu and enter your saved file name to continue where you left off.\n";
-    cout << "=============================================\n\n";
+    cout << "------------------------------------------------------------------------------------------------------------------------\n\n";
 }
 
 void saveGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
@@ -112,14 +114,14 @@ void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
         if (turn == 1 || mode == 1) {
             string first, second;
             if (turn == 1) {
-                cout << "\n---- Player 1's Turn ----\n";
+                cout << "\n------------------ Player 1's Turn ------------------\n";
                 printBoard(board2);
             } else {
-                cout << "\n---- Player 2's Turn ----\n";
+                cout << "\n------------------ Player 2's Turn ------------------\n";
                 printBoard(board1);
             }
 
-            cout << "Enter row and col (0-" << (gridSize - 1) << ") | x = Save & Menu | y = Menu: ";
+            cout << " | x = Save & Menu | y = Menu|\nEnter row and col (0-" << (gridSize - 1) << ") : ";
             cin >> first;
 
             if (first == "x" || first == "X") {
@@ -173,7 +175,7 @@ void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
                 c = rand() % gridSize;
             } while (board1[r][c] == 'X' || board1[r][c] == 'O');
 
-            cout << "\n---- CPU's Turn ----\n";
+            cout << "\n------------------ CPU's Turn ------------------\n";
             cout << "CPU fires at (" << r << ", " << c << "): ";
             if (board1[r][c] == 'S') {
                 cout << "Hit!\n\n";
@@ -208,7 +210,9 @@ int main() {
 
     int choice = 0;
     do {
-        cout << "==== BATTLESHIP MENU ====\n";
+        cout << "===============================\n";
+        cout << "        BATTLESHIP MENU        \n";
+        cout << "===============================\n\n";
         cout << "1. New Game\n";
         cout << "2. Load Game\n";
         cout << "3. Instructions\n";
@@ -245,7 +249,7 @@ int main() {
 
             if (mode == 1) {
                 int placed1 = 1;
-                cout << "\n--- Player 1: Place 3 Ships ---\n";
+                cout << "\n------------------ Player 1: Place 3 Ships ------------------\n";
                 while (placed1 <= 3) {
                     int r, c;
                     cout << "Ship " << placed1 << " row and col (0-" << (gridSize - 1) << "): ";
@@ -263,7 +267,7 @@ int main() {
                 cout << "\n\n\n\n\n\n\n\n";
 
                 int placed2 = 1;
-                cout << "--- Player 2: Place 3 Ships ---\n";
+                cout << "------------------ Player 2: Place 3 Ships ------------------\n";
                 while (placed2 <= 3) {
                     int r, c;
                     cout << "Ship " << placed2 << " row and col (0-" << (gridSize - 1) << "): ";
@@ -279,7 +283,7 @@ int main() {
                 }
             } else {
                 int placed1 = 1;
-                cout << "\n--- Player 1: Place 3 Ships ---\n";
+                cout << "\n------------------ Player 1: Place 3 Ships ------------------\n";
                 while (placed1 <= 3) {
                     int r, c;
                     cout << "Ship " << placed1 << " row and col (0-" << (gridSize - 1) << "): ";
@@ -319,8 +323,6 @@ int main() {
             cout << "Invalid choice!\n\n";
         }
     } while (choice != 4);
-
-    return 0;
 }
 
 
