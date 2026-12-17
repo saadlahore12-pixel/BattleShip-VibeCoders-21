@@ -8,6 +8,8 @@ using namespace std;
 const int MAX_SIZE = 10;
 int gridSize = 0;
 
+
+// pura boared is se print hoga
 void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     cout << "\t";
     for (int c = 0; c < gridSize; c++) {
@@ -28,6 +30,8 @@ void printBoard(char board[MAX_SIZE][MAX_SIZE]) {
     }
 }
 
+
+// phla main se tesra option showww krna hoga tb yeh call hoga
 void showInstructions() {
     cout << "\n=============================================================\n";
     cout <<  "                        HOW TO PLAY                           \n";
@@ -44,6 +48,8 @@ void showInstructions() {
     cout << "------------------------------------------------------------------------------------------------------------------------\n\n";
 }
 
+
+// files ka istemal krta hua yeh function present game ko store krlega - by abdullah
 void saveGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
               int mode, int turn, int shipsLeft1, int shipsLeft2) {
     string fileName;
@@ -77,6 +83,8 @@ void saveGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
     cout << "Game saved to '" << fileName << "'!\n\n";
 }
 
+
+// yeh saved files se game load krlega - by abdullah
 bool loadGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
               int &mode, int &turn, int &shipsLeft1, int &shipsLeft2) {
     string fileName;
@@ -108,6 +116,8 @@ bool loadGame(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
     return true;
 }
 
+
+// to start a match pvp vs cpu both
 void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
                int mode, int &turn, int &shipsLeft1, int &shipsLeft2) {
     while (shipsLeft1 > 0 && shipsLeft2 > 0) {
@@ -168,7 +178,7 @@ void playMatch(char board1[MAX_SIZE][MAX_SIZE], char board2[MAX_SIZE][MAX_SIZE],
                     cout << "Already fired there!\n\n";
                 }
             }
-        } else {
+        } else {                                                    // vs cpu khelna hoga to else chlega
             int r, c;
             do {
                 r = rand() % gridSize;
